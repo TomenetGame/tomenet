@@ -3649,6 +3649,7 @@ void party_gain_exp(int Ind, int party_id, s64b amount, s64b base_amount, int he
 	bool iron = ((parties[party_id].mode & PA_IRONTEAM) != 0);
 	int iron_team_members_here = 0;//temporarily here
 #endif
+	dungeon_type *dt_ptr = getdungeon(&p_ptr->wpos);
 
 #ifdef ALLOW_NR_CROSS_PARTIES
 	/* quick and dirty anti-cheeze (for if NR surface already allows partying up) */
@@ -3781,7 +3782,9 @@ void party_gain_exp(int Ind, int party_id, s64b amount, s64b base_amount, int he
  #endif
 #endif
 			/* Don't allow cheap support from super-high level characters */
-			if (eff_henc - q_ptr->max_lev > MAX_PARTY_LEVEL_DIFF + 1) continue; /* zonk */
+			if (eff_henc - q_ptr->max_lev > MAX_PARTY_LEVEL_DIFF + 1
+			    && !(dt_ptr && (dt_ptr->flags2 & DF2_NO_DEATH))) /* QoL leniency: exempt the training tower */
+				continue; /* zonk */
 		}
 
 		/* dungeon floor specific reduction if player dives too shallow */

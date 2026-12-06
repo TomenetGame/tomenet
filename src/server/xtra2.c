@@ -12735,16 +12735,8 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 	int apply_exp_Ind[MAX_PLAYERS + 1] = { 0 }, i;
 	byte killed_by_item = m_ptr->killed_by_item;
 
-	//int dun_level2 = getlevel(&p_ptr->wpos);
-	dungeon_type *dt_ptr2 = getdungeon(&p_ptr->wpos);
-#if 0
-	int dun_type2;
-	dungeon_info_type *d_ptr2 = NULL;
-	if (p_ptr->wpos.wz) {
-		dun_type2 = dt_ptr2->type;
-		d_ptr2 = &d_info[dun_type2];
-	}
-#endif
+	dungeon_type *dt_ptr = getdungeon(&p_ptr->wpos);
+
 
 	m_ptr->killed_by_item = 0; //clear!
 	switch(killed_by_item) {
@@ -13069,21 +13061,21 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 			if (l_ptr->flags1 & LF1_NO_GENO)	xp_factor += 5;
 		}
 		if (p_ptr->wpos.wz) {
-			if (dt_ptr2->flags1 & DF1_NO_UP)		xp_factor += 5;
-			if (dt_ptr2->flags2 & DF2_NO_RECALL_INTO)	xp_factor += 5;
-			if (dt_ptr2->flags1 & DF1_NO_RECALL)		xp_factor += 10;
-			if (dt_ptr2->flags1 & DF1_FORCE_DOWN)		xp_factor += 10;
-			if (dt_ptr2->flags2 & DF2_IRON)			xp_factor += 15;
-			if (dt_ptr2->flags2 & DF2_HELL)			xp_factor += 10;
-			if (dt_ptr2->flags2 & DF2_NO_DEATH)		xp_factor -= 50;
+			if (dt_ptr->flags1 & DF1_NO_UP)		xp_factor += 5;
+			if (dt_ptr->flags2 & DF2_NO_RECALL_INTO)	xp_factor += 5;
+			if (dt_ptr->flags1 & DF1_NO_RECALL)		xp_factor += 10;
+			if (dt_ptr->flags1 & DF1_FORCE_DOWN)		xp_factor += 10;
+			if (dt_ptr->flags2 & DF2_IRON)			xp_factor += 15;
+			if (dt_ptr->flags2 & DF2_HELL)			xp_factor += 10;
+			if (dt_ptr->flags2 & DF2_NO_DEATH)		xp_factor -= 50;
 
-			if (dt_ptr2->flags3 & DF3_EXP_5)	xp_factor += 5;
-			if (dt_ptr2->flags3 & DF3_EXP_10)	xp_factor += 10;
-			if (dt_ptr2->flags3 & DF3_EXP_20)	xp_factor += 20;
+			if (dt_ptr->flags3 & DF3_EXP_5)	xp_factor += 5;
+			if (dt_ptr->flags3 & DF3_EXP_10)	xp_factor += 10;
+			if (dt_ptr->flags3 & DF3_EXP_20)	xp_factor += 20;
 
 #ifdef DUNGEON_VISIT_BONUS
-			if (!(dt_ptr2->flags3 & DF3_NO_DUNGEON_BONUS))
-				switch (dungeon_bonus[dt_ptr2->id]) {
+			if (!(dt_ptr->flags3 & DF3_NO_DUNGEON_BONUS))
+				switch (dungeon_bonus[dt_ptr->id]) {
 				case 3: xp_factor += 20; break;
 				case 2: xp_factor += 13; break;
 				case 1: xp_factor += 7; break;
@@ -13093,7 +13085,7 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 		if (p_ptr->wpos.wz != 0) {
 			/* Monsters in the Nether Realm give extra-high exp,
 			   +2% per floor! (C. Blue) */
-			if (dt_ptr2->type == DI_NETHER_REALM)
+			if (dt_ptr->type == DI_NETHER_REALM)
 				xp_factor += netherrealm_wpos_z * p_ptr->wpos.wz * 2;
 		}
 		tmp_exp = (tmp_exp * xp_factor) / 100;
@@ -13105,6 +13097,7 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 		if (p_ptr->party == 0 || p_ptr->ghost) {
 			/* Don't allow cheap support from super-high level characters */
 			if (cfg.henc_strictness && !p_ptr->total_winner &&
+			    !(dt_ptr && (dt_ptr->flags2 & DF2_NO_DEATH)) && /* QoL leniency: exempt the training tower */
 			    /* p_ptr->lev more logical but harsh: */
 #if 1 /* player should always seek not too high-level party members compared to player's current real level? */
 			    m_ptr->henc - p_ptr->max_lev > MAX_PARTY_LEVEL_DIFF + 1)
@@ -15864,6 +15857,7 @@ void telekinesis_aux(int Ind, int item) {
 		   one is in an IRON or NO_RECALL dungeon/tower */
 		if (!inarea(&p_ptr->wpos, &p2_ptr->wpos) && !is_admin(p_ptr)) {
 			dungeon_type *d_ptr;
+
 			d_ptr = getdungeon(&p_ptr->wpos);
 			if (d_ptr && ((d_ptr->flags2 & (DF2_IRON | DF2_NO_RECALL_INTO)) || (d_ptr->flags1 & DF1_NO_RECALL))) {
 				msg_print(Ind, "You are unable to contact that player");
