@@ -6230,6 +6230,7 @@ int FAR PASCAL WinMain(HINSTANCE hInst, HINSTANCE hPrevInst, LPSTR lpCmdLine, in
 				break;
 			case 'R':
 				auto_reincarnation = TRUE;
+				/* Fall through */
 			case 'N': /* character name */
 				i += cmd_get_string(&lpCmdLine[i + 1], cname, MAX_CHARS, quoted);
 				break;
