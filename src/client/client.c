@@ -1488,13 +1488,10 @@ int main(int argc, char **argv) {
 			}
 			else modus = 1;
 			break;
-		/* Pull 'real name' */
+		/* Pull 'real name' -- seems it's overwritten anyway (todo: correctly implement) */
 		case 'n':
-			if (argv[i][2]) { /* Hack -- allow space after '-n' */
-				strcpy(real_name, argv[i] + 2);
-				break;
-			}
-			/* Fall through */
+			strcpy(real_name, argv[i] + 2);
+			break;
 		case 'c': force_cui = TRUE; break;
 		case 'C': server_protocol = 1; break;
 		case 'q': quiet_mode = TRUE; break;
@@ -1508,6 +1505,7 @@ int main(int argc, char **argv) {
 		case 'e': {
 			/* Since ALSA might spam underrun errors.. */
 			FILE *fr = freopen("tomenet.log", "w", stderr);
+
 			if (!fr) {
 				fprintf(stderr, "Failed to open tomenet.log for writing!\n");
 			}
