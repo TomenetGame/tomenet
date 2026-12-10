@@ -7301,7 +7301,9 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					monster_race *r_ptr = &r_info[n];
 
 					if (!r_ptr->name) continue;
+#ifdef MIMICRY_NO_L0_RINGS
 					if (!r_ptr->level) continue; /* As these cannot be forged by players, they also shouldn't be found */
+#endif
 					if (!r_ptr->rarity) continue;
 					if (r_ptr->flags1 & RF1_UNIQUE) continue;
 					if (!mon_allowed_chance(r_ptr)) continue;
