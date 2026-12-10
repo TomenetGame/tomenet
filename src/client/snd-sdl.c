@@ -5406,6 +5406,9 @@ void do_cmd_options_mus_sdl(bool reset) {
 				/* Note that this will auto-advance the subsong if j is already == jukebox_playing: */
 				play_music_instantly(jukebox_org, FALSE);
 				if (jukebox_static200vol) Mix_VolumeMusic(CALC_MIX_VOLUME(cfg_audio_music, cfg_audio_music_volume, 200));
+				/* In case the song was disabled, it was not set, so we have to manually 'restore' it just to jump to the correct list position, disabled or not:
+				   (The -1 check is not really needed, as it'll be jukebox_org anyway if set; but it conveys the idea ^^ */
+				if (music_cur == -1) music_cur = jukebox_org;
 
 				jukebox_update_songlength();
 #if 0 /* paranoia/not needed */
