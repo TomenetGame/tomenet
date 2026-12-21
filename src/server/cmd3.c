@@ -2156,6 +2156,9 @@ void do_cmd_observe(int Ind, int item) {
 				break;
 			}
 
+	/* Sanity check */
+	if (!verify_inven_item(Ind_t ? Ind_t : Ind, item)) return;
+
 #ifdef ENABLE_SUBINVEN
 	if (item >= SUBINVEN_INVEN_MUL) {
 		sub = item / SUBINVEN_INVEN_MUL - 1;

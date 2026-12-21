@@ -12290,9 +12290,7 @@ static int Receive_observe(int ind) {
 		return(n);
 	}
 
-	/* Sanity check - mikaelh */
-	if (!verify_inven_item(player, item)) return(1);
-
+	/* Sanity check is done in do_cmd_observe() itself, to first check for link */
 	if (p_ptr) do_cmd_observe(player, item);
 
 	return(1);
