@@ -255,7 +255,7 @@ They say that there's a world called 'potland'.
 They say that cloning technology is prohibited.
 They say that a warrior starts his adventure by selling his Broad Sword.
 They say that a true rogue should learn to turn off the light.
-They say that you should learn to type '/' on the chat-line.
+They say that you can type '/' in the chat.
 They say that you should die at the centre of a large room.
 They say that you should fight behind a rubble.
 They say that when you die your ghost will haunt there.
