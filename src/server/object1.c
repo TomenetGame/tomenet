@@ -3589,7 +3589,7 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 			t = object_desc_str(t, !(mode & 8) ? " (" : "(");
 			t = object_desc_num(t, o_ptr->timeout_magic);
 			t = object_desc_str(t, !(mode & 8) ? " turns of energy)" : "t)");
-		} else t = object_desc_str(t, " (pristine)");
+		} else t = object_desc_str(t, " (unforged)");
 	}
 
 	/* Costumes */
