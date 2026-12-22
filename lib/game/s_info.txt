@@ -689,7 +689,7 @@ O:Martial Arts:Sorcery%100
 # All magic skills affect magic skill
 f:Magic Device:Magic%7
 f:Spell-power:Magic%20
-f:Sorcery:Magic%20
+f:Sorcery:Magic%10
 f:Mana:Magic%10
 f:Fire:Magic%10
 f:Air:Magic%10
