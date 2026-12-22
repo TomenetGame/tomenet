@@ -826,6 +826,7 @@ struct object_type {
 					    0x08 active steamblast charge (for chests)
 					    0x10 distinguish a trapkit-load-democharge from 'normal' planted demo charges.
 					    0x20 shop-marker for MODE_DED_IDDC induced discount to visually allow to distinguish from normal discount (QoL)
+					    0x40 for 1-frame invulnerability to elemental destruction, as the item got spawned by such as a result (eg charcoal from burning a tree->don't kill this same charcoal)
 					*/
 
 	/* For IDDC_IRON_COOP || IRON_IRON_TEAM : */

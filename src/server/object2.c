@@ -13011,6 +13011,9 @@ void process_objects(void) {
 		}
 #endif
 
+		/* Discard any potential 1-frame invulnerability */
+		o_ptr->temp &= ~0x40;
+
 		/* timing fix - see description in dungeon() */
 		if (turn % DUN_TURN_56(&o_ptr->wpos)) continue;
 

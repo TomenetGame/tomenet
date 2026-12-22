@@ -3166,6 +3166,9 @@ static bool hates_elec(object_type *o_ptr) {
 bool hates_fire(object_type *o_ptr) {
 	/* Analyze the type */
 	switch (o_ptr->tval) {
+	case TV_LITE:
+		//if (o_ptr->sval == SV_LITE_TORCH) return(TRUE); todo: torches should burn up but only from strong fire attacks, not from oil flask impacts...
+		return(FALSE);
 	/* Wearable */
 	case TV_GLOVES:
 		if (o_ptr->sval == SV_SET_OF_GAUNTLETS) return(FALSE);
@@ -3218,22 +3221,22 @@ bool hates_fire(object_type *o_ptr) {
 		return(TRUE);
 	case TV_JUNK:
 		if (o_ptr->sval == SV_WOODEN_STICK || o_ptr->sval == SV_WOOD_PIECE) return(TRUE);
-		break;
+		return(FALSE);
 
 	case TV_GAME:
 		if (o_ptr->sval == SV_SNOWBALL) return(TRUE);
-		break;
+		return(FALSE);
 
 #ifdef ENABLE_DEMOLITIONIST
 	case TV_CHARGE:
 		return(TRUE);
 	case TV_CHEMICAL:
 		if (o_ptr->sval == SV_CHARCOAL || o_ptr->sval == SV_RUST) return(TRUE); /* note: metal powder burns up too */
-		break;
+		return(FALSE);
 #endif
 	case TV_SPECIAL:
 		if (o_ptr->sval == SV_CUSTOM_OBJECT && (o_ptr->xtra3 & 0x4000)) return(TRUE);
-		break;
+		return(FALSE);
 	}
 
 	return(FALSE);
@@ -5471,7 +5474,7 @@ static bool project_f(int Ind, int who, int r, struct worldpos *wpos, int y, int
 
 #ifdef ENABLE_DEMOLITIONIST
 			/* Possibly drop ingredients: Charcoal */
-			if (!quiet && !p_ptr->suppress_ingredients &&
+			if (!p_ptr->suppress_ingredients &&
  #ifdef DEMOLITIONIST_IDDC_ONLY
 			    in_irondeepdive(wpos) &&
  #endif
@@ -5482,15 +5485,17 @@ static bool project_f(int Ind, int who, int r, struct worldpos *wpos, int y, int
 				forge.owner = p_ptr->id;
 				forge.ident |= ID_NO_HIDDEN;
 				forge.mode = p_ptr->mode | MODE_NEWLOOT_ITEM;
-				forge.iron_trade = p_ptr->iron_trade;
-				forge.iron_turn = turn;
 				forge.level = 0;
 				forge.number = 1;
 				forge.weight = k_info[forge.k_idx].weight;
 				forge.marked2 = ITEM_REMOVAL_NORMAL;
+				forge.temp |= 0x40; //1-frame invulnerability so it doesn't burn up from the same fire that created it
+				imprint_object_fully(&forge, p_ptr); imprint_object_dun_mon(&forge, wpos);
 				drop_near(TRUE, 0, &forge, -1, wpos, y, x);
 
-				if (!p_ptr->warning_ingredients) {
+				if (!p_ptr->warning_ingredients
+				    //&& !quiet
+				    ) {
 					msg_print(Ind, "\374\377yHINT: You sometimes find ingredients in addition to normal loot because of your");
 					msg_print(Ind, "\374\377y      Demolitionist perk. You can toggle these drops via the '\377o/ing\377y' command.");
 					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the alchemist in town.");
@@ -6640,6 +6645,8 @@ static bool project_i(int Ind, int who, int r, struct worldpos *wpos, int y, int
 
 
 		/* Attempt to destroy the object */
+		if (o_ptr->temp & 0x40) do_kill = FALSE;
+
 		//if (is_basic_potion && do_smash_effect) potion_smash_effect(who, wpos, y, x, o_sval);
 
 		//if (do_kill && (wpos->wz))
@@ -6659,7 +6666,8 @@ static bool project_i(int Ind, int who, int r, struct worldpos *wpos, int y, int
 			/* Kill it */
 			else {
 #ifdef ENABLE_DEMOLITIONIST
-				int k_idx = o_ptr->k_idx;
+				int tv = o_ptr->tval, sv = o_ptr->sval;
+				int num_org = (1 + o_ptr->weight / 180) * o_ptr->number + 1 /* +1 for while loop^^ */, num = 0;
 #endif
 
 				/* Describe if needed */
@@ -6715,35 +6723,42 @@ static bool project_i(int Ind, int who, int r, struct worldpos *wpos, int y, int
 
 #ifdef ENABLE_DEMOLITIONIST
 				/* May create charcoal from burned wood */
-				if (!quiet && !p_ptr->suppress_ingredients &&
+				if (!p_ptr->suppress_ingredients &&
  #ifdef DEMOLITIONIST_IDDC_ONLY
 				    in_iddc &&
  #endif
 				    strstr(note_kill, " burn") &&
-				    (my_strcasestr(o_name, "wood") ||
-				    (k_info[k_idx].tval == TV_JUNK && k_info[k_idx].sval == SV_WOODEN_STICK)) &&
+				    /* Note: We should NOT use contains_significant_wood() for this check, as it would result in charcoal spam; instead we just want stuff that is almost completely wooden. */
+				    (tv == TV_STAFF || tv == TV_MSTAFF ||
+				    my_strcasestr(o_name, "wood") ||
+				    (tv == TV_JUNK && sv == SV_WOODEN_STICK)) && /* its name is 'broken stick', not 'wooden', hence */
 				    get_skill(p_ptr, SKILL_DIG) >= ENABLE_DEMOLITIONIST && !p_ptr->IDDC_logscum) {
-					object_type forge;
+					while (--num_org) if (!rand_int(4)) num++;
+					if (num) {
+						object_type forge;
 
-					invcopy(&forge, lookup_kind(TV_CHEMICAL, SV_CHARCOAL));
-					forge.owner = p_ptr->id;
-					forge.ident |= ID_NO_HIDDEN;
-					forge.mode = p_ptr->mode | MODE_NEWLOOT_ITEM;
-					forge.iron_trade = p_ptr->iron_trade;
-					forge.iron_turn = turn;
-					forge.level = 0;
-					forge.number = 1 + k_info[k_idx].weight / 180;
-					forge.weight = k_info[forge.k_idx].weight;
-					forge.marked2 = ITEM_REMOVAL_NORMAL;
-					drop_near(TRUE, 0, &forge, -1, wpos, y, x);
-					if (!p_ptr->warning_ingredients) {
-						msg_print(Ind, "\374\377yHINT: You sometimes find ingredients in addition to normal loot because of your");
-						msg_print(Ind, "\374\377y      Demolitionist perk. You can toggle these drops via the '\377o/ing\377y' command.");
-						msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the alchemist in town.");
-						p_ptr->warning_ingredients = 1;
-						s_printf("warning_ingredients: %s\n", p_ptr->name);
+						invcopy(&forge, lookup_kind(TV_CHEMICAL, SV_CHARCOAL));
+						forge.owner = p_ptr->id;
+						forge.ident |= ID_NO_HIDDEN;
+						forge.mode = p_ptr->mode | MODE_NEWLOOT_ITEM;
+						forge.level = 0;
+						forge.number = num;
+						forge.weight = k_info[forge.k_idx].weight;
+						forge.marked2 = ITEM_REMOVAL_NORMAL;
+						forge.temp |= 0x40; //1-frame invulnerability so it doesn't burn up from the same fire that created it
+						imprint_object_fully(&forge, p_ptr); imprint_object_dun_mon(&forge, wpos);
+						drop_near(TRUE, 0, &forge, -1, wpos, y, x);
+						if (!p_ptr->warning_ingredients
+						    //&& !quiet
+						    ) {
+							msg_print(Ind, "\374\377yHINT: You sometimes find ingredients in addition to normal loot because of your");
+							msg_print(Ind, "\374\377y      Demolitionist perk. You can toggle these drops via the '\377o/ing\377y' command.");
+							msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the alchemist in town.");
+							p_ptr->warning_ingredients = 1;
+							s_printf("warning_ingredients: %s\n", p_ptr->name);
+						}
+						s_printf("CHEMICAL: %s found charcoal (item).\n", p_ptr->name);
 					}
-					s_printf("CHEMICAL: %s found charcoal (item).\n", p_ptr->name);
 				}
 #endif
 
