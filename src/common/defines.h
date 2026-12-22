@@ -10518,7 +10518,7 @@ extern int PlayerUID;
 	{ (o_ptr)->find_dun = dun; \
 	  (o_ptr)->find_player_id = pid; \
 	  (o_ptr)->find_player_turndiff = ptdiff; \
-	  (o_ptr)->find_idx = ridx; \
+	  (o_ptr)->find_ridx = ridx; \
 	  (o_ptr)->find_reidx = reidx; \
 	  (o_ptr)->find_special = special; \
 	  (o_ptr)->find_reward = reward; }
