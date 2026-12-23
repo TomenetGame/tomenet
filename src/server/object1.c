@@ -8270,8 +8270,15 @@ void meta_diz(object_type *o_ptr, FILE *fff) {
 		sprintf(source_from, "by disarming a trap");
 		//could also add the trap type, if we have ID'ed it
 	} else if (o_ptr->find_special >= 10000) {
+		int f_idx = o_ptr->find_special - 10000;
+		cptr art, fname = f_name + f_info[f_idx].name;
+
+		if (f_info[f_idx].flags2 & FF2_NO_ARTICLE) art = "";
+		else if (is_a_vowel(*fname)) art = "an ";
+		else art = "a ";
+
 		sprintf(source_acttime, "found%s", hr_time);
-		sprintf(source_from, "by digging into %s", f_name + f_info[o_ptr->find_special - 10000].name);
+		sprintf(source_from, "by %s %s%s", strstr(fname, "tree") ? "felling" : (strstr(fname, "bush") ? "hacking down" : "digging into"), art, fname);
 	} else if (o_ptr->find_special >= 1000) {
 		object_type forge;
 		char o_name[ONAME_LEN];
