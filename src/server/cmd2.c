@@ -3957,8 +3957,6 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 				forge.owner = p_ptr->id;
 				forge.ident |= ID_NO_HIDDEN;
 				forge.mode = p_ptr->mode | MODE_NEWLOOT_ITEM;
-				forge.iron_trade = p_ptr->iron_trade;
-				forge.iron_turn = turn;
 				forge.level = 0;
 				forge.number = 1;
 				forge.weight = k_info[forge.k_idx].weight;
