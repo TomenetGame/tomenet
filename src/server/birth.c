@@ -1293,21 +1293,19 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 		}, { /* Priest */
-			//{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_HHEALING */
 			{ 1, TV_BOOK, 56, 0, 0 },
 			{ 1, TV_BLUNT, SV_MACE, 0, 0 },
 			{ 1, TV_POTION, SV_POTION_HEALING, 0, 0 },
 			{ 1, TV_SOFT_ARMOR, SV_FROCK, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
+			{ 1, TV_SCROLL, SV_SCROLL_BLESSING, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 		}, { /* Rogue */
-			//{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* Spellbook of Phase Door */
 			{ 1, TV_SWORD, SV_MAIN_GAUCHE, 0, 0 },
 			{ 1, TV_SWORD, SV_DAGGER, 0, 0 },
 			{ 1, TV_SOFT_ARMOR, SV_SOFT_LEATHER_ARMOR, 0, 0 },
 			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
 			{ 30, TV_SHOT, SV_AMMO_LIGHT, 0, 0 },//trapkit ammo in this case
-			{ 3, TV_SCROLL, SV_SCROLL_PHASE_DOOR, 0, 0 },
+			{ 2, TV_SCROLL, SV_SCROLL_PHASE_DOOR, 0, 0 },
 		}, { /* Mimic */
 			{ 1, TV_SWORD, SV_TULWAR, 0, 0 },
 			{ 1, TV_HARD_ARMOR, SV_CHAIN_MAIL, 0, 0 },
@@ -1317,9 +1315,9 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 			{ 1, 255, 255, 0, 0 },
 		}, { /* Archer */
 			{ 1, TV_BOW, SV_LONG_BOW, 0, 0 },
-			{ 35, TV_ARROW, SV_AMMO_NORMAL, 0, 0 },
+			{ 45, TV_ARROW, SV_AMMO_NORMAL, 0, 0 },
 			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
+			{ 1, TV_SWORD, SV_SHORT_SWORD, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 		}, { /* Paladin */
@@ -1334,15 +1332,15 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 			{ 1, TV_SWORD, SV_LONG_SWORD, 0, 0 },
 			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
 			{ 1, TV_BOW, SV_LONG_BOW, 0, 0 },
-			{ 35, TV_ARROW, SV_AMMO_NORMAL, 0, 0 },
-			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
+			{ 40, TV_ARROW, SV_AMMO_NORMAL, 0, 0 },
+			{ 2, TV_TRAPKIT, SV_TRAPKIT_BOW, 0, 0 },
 		}, { /* Adventurer */
 			{ 1, TV_SWORD, SV_SHORT_SWORD, 0, 0 },
 			{ 1, TV_SOFT_ARMOR, SV_HARD_LEATHER_ARMOR, 0, 0 },
 			{ 3, TV_SCROLL, SV_SCROLL_MAPPING, 0, 0 },
 			{ 1, TV_BOW, SV_SLING, 0, 0 },
 			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
-			{ 25, TV_SHOT, SV_AMMO_LIGHT, 0, 0 },
+			{ 30, TV_SHOT, SV_AMMO_LIGHT, 0, 0 },
 			//{ 1, TV_POTION, SV_POTION_SLOW_POISON, 0, 0 },
 		}, { /* Druid */
 			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_FOCUS */
@@ -1401,7 +1399,7 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 			{ 1, TV_BLUNT, SV_MACE, 0, 0 },
 			{ 1, TV_POTION, SV_POTION_HEALING, 0, 0 },
 			{ 1, TV_SOFT_ARMOR, SV_FROCK, 0},
-			{ 1, 255, 255, 0, 0 },
+			{ 1, TV_SCROLL, SV_SCROLL_BLESSING, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 		},
 #endif
@@ -1415,28 +1413,26 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 			{ 1, 255, 255, 0, 0 },
 		}, { /* Mage */
 			//{ 1, TV_HELM, SV_CLOTH_CAP, 0, 0 },
+			{ 1, TV_BOOK, 50, 0, 0 },
 			{ 1, TV_AMULET, SV_AMULET_REGENERATION, 0, 0 }, //pft, nice (was SV_AMULET_MANA_CHARGING)
 			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
 			{ 1, TV_WAND, SV_WAND_MAGIC_MISSILE, 0, 0 },
-			{ 1, TV_BOOK, 50, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 		}, { /* Priest */
-			//{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_HHEALING */
+			{ 1, TV_BOOK, 56, 0, 0 },
 			{ 1, TV_HELM, SV_CLOTH_CAP, 0, 0 },
 			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
 			{ 1, TV_POTION, SV_POTION_HEALING, 0, 0 },
-			{ 1, TV_BOOK, 56, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
+			{ 1, TV_SCROLL, SV_SCROLL_BLESSING, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 		}, { /* Rogue */
-			//{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* Spellbook of Phase Door */
 			{ 1, TV_HELM, SV_HARD_LEATHER_CAP, 0, 0 },
 			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
 			{ 1, TV_TRAPKIT, SV_TRAPKIT_POTION, 0, 0 },
 			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
 			{ 30, TV_SHOT, SV_AMMO_LIGHT, 0, 0 },//trapkit ammo in this case
-			{ 3, TV_SCROLL, SV_SCROLL_PHASE_DOOR, 0, 0 },
+			{ 2, TV_SCROLL, SV_SCROLL_PHASE_DOOR, 0, 0 },
 		}, { /* Mimic */
 			{ 1, TV_HELM, SV_METAL_CAP, 0, 0 },
 			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
@@ -1444,9 +1440,9 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 			{ 1, TV_POTION, SV_POTION_SELF_KNOWLEDGE, 0, 0 },
 			{ 1, TV_RING, SV_RING_POLYMORPH, 0, 0 }, /* to forge it and sell a form^^ */
 			{ 1, 255, 255, 0, 0 },
-		}, { /* Archer */
-			{ 1, TV_BOW, SV_LONG_BOW, 0, 0 },//just doesn't work as fruit bat
-			{ 35, TV_ARROW, SV_AMMO_NORMAL, 0, 0 },
+		}, { /* Archer -- pointless choice as fruit bat */
+			{ 1, TV_BOW, SV_LONG_BOW, 0, 0 },//just doesn't work as fruit bat, give it anyway to point out the pointlessness
+			{ 45, TV_ARROW, SV_AMMO_NORMAL, 0, 0 },
 			{ 1, TV_HELM, SV_METAL_CAP, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
@@ -1464,13 +1460,13 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
 			{ 1, TV_SCROLL, SV_SCROLL_WORD_OF_RECALL, 0, 0 },//instead of unusable bow. alternatives: invis-pot, id-all-scroll?, mapping, rll, csw/ccw?
 			{ 2, TV_TRAPKIT, SV_TRAPKIT_BOW, 0, 0 },
-			{ 35, TV_ARROW, SV_AMMO_NORMAL, 0, 0 },//trapkit ammo in this case
+			{ 25, TV_ARROW, SV_AMMO_NORMAL, 0, 0 },//trapkit ammo in this case
 		}, { /* Adventurer */
 			{ 1, TV_HELM, SV_HARD_LEATHER_CAP, 0, 0 },
 			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
 			{ 3, TV_SCROLL, SV_SCROLL_MAPPING, 0, 0 },
 			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
-			{ 25, TV_SHOT, SV_AMMO_LIGHT, 0, 0 },
+			{ 20, TV_SHOT, SV_AMMO_LIGHT, 0, 0 },
 			{ 1, TV_POTION, SV_POTION_SLOW_POISON, 0, 0 },
 		}, { /* Druid */
 			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_FOCUS */
@@ -1531,7 +1527,7 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 			{ 1, TV_HELM, SV_CLOTH_CAP, 0, 0 },
 			{ 1, TV_POTION, SV_POTION_HEALING, 0, 0 },
 			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
+			{ 1, TV_SCROLL, SV_SCROLL_BLESSING, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 		},
 #endif
