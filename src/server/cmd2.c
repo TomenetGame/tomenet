@@ -484,6 +484,10 @@ void do_cmd_go_up(int Ind) {
 		forge.mode = p_ptr->mode;
 		object_aware(Ind, &forge);
 		object_known(&forge);
+		imprint_object(&forge, p_ptr);
+		forge.find_special = 12002;
+		forge.find_wpos = (struct worldpos){p_ptr->wpos.wx, p_ptr->wpos.wy, 1};
+		imprint_object_dun_mon(&forge, &((struct worldpos){p_ptr->wpos.wx, p_ptr->wpos.wy, 1}));
 		i = inven_carry(Ind, &forge);
 		if (i != -1 ) {
 			char o_name[ONAME_LEN];
@@ -1462,6 +1466,10 @@ void do_cmd_go_down(int Ind) {
 		forge.mode = p_ptr->mode;
 		object_aware(Ind, &forge);
 		object_known(&forge);
+		imprint_object(&forge, p_ptr);
+		forge.find_special = 12002;
+		forge.find_wpos = (struct worldpos){p_ptr->wpos.wx, p_ptr->wpos.wy, -1};
+		imprint_object_dun_mon(&forge, &((struct worldpos){p_ptr->wpos.wx, p_ptr->wpos.wy, -1}));
 		i = inven_carry(Ind, &forge);
 		if (i != -1 ) {
 			char o_name[ONAME_LEN];
