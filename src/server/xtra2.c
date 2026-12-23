@@ -7413,6 +7413,7 @@ bool monster_death(int Ind, int m_idx) {
 				forge.number = 1 + rand_int(r_ptr->weight / 30000);
 				forge.weight = k_info[forge.k_idx].weight;
 				forge.marked2 = ITEM_REMOVAL_NORMAL;
+				imprint_object_fully(&forge, p_ptr); imprint_object_dun_mon(&forge, wpos);
 				drop_near(TRUE, 0, &forge, -1, wpos, y, x);
 			}
 			if (chem_sva & 0x2) {
@@ -7427,6 +7428,7 @@ bool monster_death(int Ind, int m_idx) {
 				forge.number = 1 + rand_int(r_ptr->weight / 30000);
 				forge.weight = k_info[forge.k_idx].weight;
 				forge.marked2 = ITEM_REMOVAL_NORMAL;
+				imprint_object_fully(&forge, p_ptr); imprint_object_dun_mon(&forge, wpos);
 				drop_near(TRUE, 0, &forge, -1, wpos, y, x);
 			}
 			if (chem_sva & 0x4) {
@@ -7441,6 +7443,7 @@ bool monster_death(int Ind, int m_idx) {
 				forge.number = 1 + rand_int(r_ptr->weight / 30000);
 				forge.weight = k_info[forge.k_idx].weight;
 				forge.marked2 = ITEM_REMOVAL_NORMAL;
+				imprint_object_fully(&forge, p_ptr); imprint_object_dun_mon(&forge, wpos);
 				drop_near(TRUE, 0, &forge, -1, wpos, y, x);
 			}
 
@@ -7478,6 +7481,7 @@ bool monster_death(int Ind, int m_idx) {
 					forge.number = 1 + rand_int(3);
 					forge.weight = k_info[forge.k_idx].weight;
 					forge.marked2 = ITEM_REMOVAL_NORMAL;
+					imprint_object_fully(&forge, p_ptr); imprint_object_dun_mon(&forge, wpos);
 					drop_near(TRUE, 0, &forge, -1, wpos, y, x);
 					found_chemical = TRUE;
 				}
@@ -7500,6 +7504,7 @@ bool monster_death(int Ind, int m_idx) {
 					forge.number = 1 + rand_int(r_ptr->weight / 2000);
 					forge.weight = k_info[forge.k_idx].weight;
 					forge.marked2 = ITEM_REMOVAL_NORMAL;
+					imprint_object_fully(&forge, p_ptr); imprint_object_dun_mon(&forge, wpos);
 					drop_near(TRUE, 0, &forge, -1, wpos, y, x);
 					found_chemical = TRUE;
 				}
@@ -7521,6 +7526,7 @@ bool monster_death(int Ind, int m_idx) {
 					forge.number = 1 + rand_int(r_ptr->weight / 2000);
 					forge.weight = k_info[forge.k_idx].weight;
 					forge.marked2 = ITEM_REMOVAL_NORMAL;
+					imprint_object_fully(&forge, p_ptr); imprint_object_dun_mon(&forge, wpos);
 					drop_near(TRUE, 0, &forge, -1, wpos, y, x);
 					found_chemical = TRUE;
 				}
@@ -7570,6 +7576,7 @@ bool monster_death(int Ind, int m_idx) {
 			forge.number = 1 + rand_int(r_ptr->weight / 30000);
 			forge.weight = k_info[forge.k_idx].weight;
 			forge.marked2 = ITEM_REMOVAL_NORMAL;
+			imprint_object_fully(&forge, p_ptr); imprint_object_dun_mon(&forge, wpos);
 			drop_near(TRUE, 0, &forge, -1, wpos, y, x);
 			//found_chemical = TRUE;
 			if (!p_ptr->warning_ingredients) {
