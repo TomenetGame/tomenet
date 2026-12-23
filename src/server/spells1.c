@@ -6132,7 +6132,23 @@ static bool project_f(int Ind, int who, int r, struct worldpos *wpos, int y, int
 	return(obvious);
 }
 
+/* Helper function for smelting in project_i() */
+static void transmute_object_to_massive_piece(player_type *p_ptr, object_type *o_ptr, int golem_sval) {
+	object_type forge;
 
+	invcopy(&forge, lookup_kind(TV_GOLEM, golem_sval));
+
+	o_ptr->k_idx = forge.k_idx;
+	o_ptr->tval = forge.tval;
+	o_ptr->sval = forge.sval;
+
+	o_ptr->pval = 0;
+	o_ptr->number = 1;
+	if (o_ptr->owner && !compat_mode(o_ptr->mode, p_ptr->mode)) imprint_object(o_ptr, p_ptr); //may change owner!
+	imprint_object_dun_mon(o_ptr, &o_ptr->wpos); //we only need the 'dun' part, not from a 'mon' kill...
+
+	everyone_lite_spot(&o_ptr->wpos, o_ptr->iy, o_ptr->ix);
+}
 
 /*
  * We are called from "project()" to "damage" objects
@@ -6769,66 +6785,35 @@ static bool project_i(int Ind, int who, int r, struct worldpos *wpos, int y, int
 #ifdef SMELTING
 		else if (melt && this_o_idx == c_ptr->o_idx && !(f3 & TR3_IGNORE_FIRE)) { /* only apply to raw material on top of a pile, not inside */
 			if (o_ptr->tval == TV_GOLD) {
-				object_type forge;
-
-				//hardcoded massive piece value and money svals..
 				switch (o_ptr->sval) {
 				case 1: //copper
-					if (dam < (1085 * 10) / SMELTING_DIV || o_ptr->pval < 1400 * SMELTING) break;
-					invcopy(&forge, lookup_kind(TV_GOLEM, SV_GOLEM_COPPER));
-					forge.owner = o_ptr->owner;
-					forge.mode = o_ptr->mode;
-					forge.number = 1;
-					forge.iron_trade = o_ptr->iron_trade;
-					forge.iron_turn = o_ptr->iron_turn;
-					forge.next_o_idx = next_o_idx;
+					if (dam < (1085 * 10) / SMELTING_DIV || o_ptr->pval < k_info[lookup_kind(TV_GOLEM, SV_GOLEM_COPPER)].cost * SMELTING) break;
 					s_printf("SMELTING: Copper for %d by %s.\n", o_ptr->pval, p_ptr->name);
-					*o_ptr = forge;
+					transmute_object_to_massive_piece(p_ptr, o_ptr, SV_GOLEM_COPPER);
 					break;
 				case 2: //silver
-					if (dam < (962 * 10) / SMELTING_DIV || o_ptr->pval < 4500 * SMELTING) break;
-					invcopy(&forge, lookup_kind(TV_GOLEM, SV_GOLEM_SILVER));
-					forge.owner = o_ptr->owner;
-					forge.mode = o_ptr->mode;
-					forge.number = 1;
-					forge.iron_trade = o_ptr->iron_trade;
-					forge.iron_turn = o_ptr->iron_turn;
-					forge.next_o_idx = next_o_idx;
+					if (dam < (962 * 10) / SMELTING_DIV || o_ptr->pval < k_info[lookup_kind(TV_GOLEM, SV_GOLEM_SILVER)].cost * SMELTING) break;
 					s_printf("SMELTING: Silver for %d by %s.\n", o_ptr->pval, p_ptr->name);
-					*o_ptr = forge;
+					transmute_object_to_massive_piece(p_ptr, o_ptr, SV_GOLEM_SILVER);
 					break;
 				case 10: //gold
-					if (dam < (1064 * 10) / SMELTING_DIV || o_ptr->pval < 20000 * SMELTING) break;
-					invcopy(&forge, lookup_kind(TV_GOLEM, SV_GOLEM_GOLD));
-					forge.owner = o_ptr->owner;
-					forge.mode = o_ptr->mode;
-					forge.number = 1;
-					forge.iron_trade = o_ptr->iron_trade;
-					forge.iron_turn = o_ptr->iron_turn;
-					forge.next_o_idx = next_o_idx;
+					if (dam < (1064 * 10) / SMELTING_DIV || o_ptr->pval < k_info[lookup_kind(TV_GOLEM, SV_GOLEM_GOLD)].cost * SMELTING) break;
 					s_printf("SMELTING: Gold for %d by %s.\n", o_ptr->pval, p_ptr->name);
-					*o_ptr = forge;
+					transmute_object_to_massive_piece(p_ptr, o_ptr, SV_GOLEM_GOLD);
 					break;
 				}
 				//consider mithril/adamantite too hard to melt (however, mithril could be 1668 aka titanium, not too far above iron)
 			}
+
+			/* TODO: Smelt whole item piles of different tval/sval objects! (instead of just a pile of n iron crowns ~~) */
+
 			//iron (heavy armour, swords, crowns)
 			else if (o_ptr->tval == TV_SWORD || (o_ptr->tval == TV_HARD_ARMOR && o_ptr->sval <= SV_RIBBED_PLATE_ARMOUR) || (o_ptr->tval == TV_CROWN && o_ptr->sval == SV_IRON_CROWN)) {
 				int val = object_value_real(0, o_ptr) * o_ptr->number, wgt = o_ptr->weight * o_ptr->number;
 
-				//hardcoded massive piece value...
-				if (dam >= (1538 * 10) / SMELTING_DIV && val >= 800 && wgt >= 7900) {
-					object_type forge;
-
-					invcopy(&forge, lookup_kind(TV_GOLEM, SV_GOLEM_IRON));
-					forge.owner = o_ptr->owner;
-					forge.mode = o_ptr->mode;
-					forge.number = 1;
-					forge.iron_trade = o_ptr->iron_trade;
-					forge.iron_turn = o_ptr->iron_turn;
-					forge.next_o_idx = next_o_idx;
+				if (dam >= (1538 * 10) / SMELTING_DIV && val >= k_info[lookup_kind(TV_GOLEM, SV_GOLEM_IRON)].cost && wgt >= k_info[lookup_kind(TV_GOLEM, SV_GOLEM_IRON)].weight) {
 					s_printf("SMELTING: Iron '%s' for %d by %s.\n", o_name, val, p_ptr->name);
-					*o_ptr = forge;
+					transmute_object_to_massive_piece(p_ptr, o_ptr, SV_GOLEM_IRON);
 					break;
 				}
 			}
@@ -6836,19 +6821,9 @@ static bool project_i(int Ind, int who, int r, struct worldpos *wpos, int y, int
 			else if (o_ptr->tval == TV_CROWN && o_ptr->sval == SV_SILVER_CROWN) {
 				int val = object_value_real(0, o_ptr) * o_ptr->number, wgt = o_ptr->weight * o_ptr->number;
 
-				//hardcoded massive piece value...
-				if (dam >= (962 * 10) / SMELTING_DIV && val >= 4500 && wgt >= 10000) {
-					object_type forge;
-
-					invcopy(&forge, lookup_kind(TV_GOLEM, SV_GOLEM_SILVER));
-					forge.owner = o_ptr->owner;
-					forge.mode = o_ptr->mode;
-					forge.number = 1;
-					forge.iron_trade = o_ptr->iron_trade;
-					forge.iron_turn = o_ptr->iron_turn;
-					forge.next_o_idx = next_o_idx;
+				if (dam >= (962 * 10) / SMELTING_DIV && val >= k_info[lookup_kind(TV_GOLEM, SV_GOLEM_SILVER)].cost && wgt >= k_info[lookup_kind(TV_GOLEM, SV_GOLEM_SILVER)].weight) {
 					s_printf("SMELTING: Silver '%s' for %d by %s.\n", o_name, val, p_ptr->name);
-					*o_ptr = forge;
+					transmute_object_to_massive_piece(p_ptr, o_ptr, SV_GOLEM_SILVER);
 					break;
 				}
 			}
@@ -6856,19 +6831,9 @@ static bool project_i(int Ind, int who, int r, struct worldpos *wpos, int y, int
 			else if (o_ptr->tval == TV_CROWN && o_ptr->sval == SV_GOLDEN_CROWN) {
 				int val = object_value_real(0, o_ptr) * o_ptr->number, wgt = o_ptr->weight * o_ptr->number;
 
-				//hardcoded massive piece value...
-				if (dam >= (1064 * 10) / SMELTING_DIV && val >= 20000 && wgt >= 19000) {
-					object_type forge;
-
-					invcopy(&forge, lookup_kind(TV_GOLEM, SV_GOLEM_IRON));
-					forge.owner = o_ptr->owner;
-					forge.mode = o_ptr->mode;
-					forge.number = 1;
-					forge.iron_trade = o_ptr->iron_trade;
-					forge.iron_turn = o_ptr->iron_turn;
-					forge.next_o_idx = next_o_idx;
+				if (dam >= (1064 * 10) / SMELTING_DIV && val >= k_info[lookup_kind(TV_GOLEM, SV_GOLEM_GOLD)].cost && wgt >= k_info[lookup_kind(TV_GOLEM, SV_GOLEM_GOLD)].weight) {
 					s_printf("SMELTING: Gold '%s' for %d by %s.\n", o_name, val, p_ptr->name);
-					*o_ptr = forge;
+					transmute_object_to_massive_piece(p_ptr, o_ptr, SV_GOLEM_GOLD);
 					break;
 				}
 			}
