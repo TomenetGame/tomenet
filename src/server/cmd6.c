@@ -1502,8 +1502,8 @@ void do_cmd_quaff_potion(int Ind, int item) {
 		o_ptr->number = 1;
 		invcopy(o_ptr, lookup_kind(TV_BOTTLE, SV_EMPTY_BOTTLE));
 		o_ptr->level = 1;
-		o_ptr->iron_trade = p_ptr->iron_trade;
-		o_ptr->iron_turn = turn;
+		imprint_object_fully(o_ptr, p_ptr); imprint_object_dun_mon(o_ptr, &p_ptr->wpos);
+		o_ptr->find_special = 12003;
 		/* If we have no space, drop it to the ground instead of overflowing inventory */
 		if (inven_carry_okay(Ind, o_ptr, 0x0)) {
 #ifdef ENABLE_SUBINVEN
@@ -2183,8 +2183,8 @@ void do_cmd_empty_potion(int Ind, int slot) {
 	inven_item_optimize(Ind, slot);
 
 	/* let the player carry the bottle */
-	q_ptr->iron_trade = p_ptr->iron_trade;
-	q_ptr->iron_turn = turn;
+	imprint_object_fully(q_ptr, p_ptr); imprint_object_dun_mon(q_ptr, &p_ptr->wpos);
+	q_ptr->find_special = 12003;
 
 	/* S(he) is no longer afk */
 	un_afk_idle(Ind);
@@ -6743,6 +6743,8 @@ void do_cmd_activate(int Ind, int item, int dir) {
 			ox_ptr->note = 0;
 			ox_ptr->iron_trade = o_ptr->iron_trade;
 			ox_ptr->iron_turn = o_ptr->iron_turn;
+			imprint_object(ox_ptr, p_ptr); imprint_object_dun_mon(ox_ptr, &p_ptr->wpos);
+			ox_ptr->find_special = 12004;
 
 			/* Erase the ingredients in the pack */
 			inven_item_increase(Ind, item, -1);

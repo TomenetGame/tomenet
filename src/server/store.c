@@ -8814,6 +8814,7 @@ static bool player_store_handle_purchase(int Ind, object_type *o_ptr, object_typ
 	cheque.owner = p_ptr->id; /* set owner to buyer */
 	cheque.ident |= ID_NO_HIDDEN;
 	cheque.mode = p_ptr->mode;
+	//imprint_object_fully(&cheque, p_ptr); imprint_object_dun_mon(&cheque, &p_ptr->wpos);
 	cheque.level = 1; /* as long as owner is set to the buyer's id, this must be > 0 */
 
 	/* take a cut from the sale, for the bank's erm cheque fee :-p

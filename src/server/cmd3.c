@@ -4181,8 +4181,8 @@ static void do_cmd_refill_lamp(int Ind, int item) {
 		o_ptr->number = 1;
 		invcopy(o_ptr, lookup_kind(TV_BOTTLE, SV_EMPTY_BOTTLE));
 		o_ptr->level = 1;
-		o_ptr->iron_trade = p_ptr->iron_trade;
-		o_ptr->iron_turn = turn;
+		imprint_object_fully(o_ptr, p_ptr); imprint_object_dun_mon(o_ptr, &p_ptr->wpos);
+		o_ptr->find_special = 12003;
 		/* If we have no space, drop it to the ground instead of overflowing inventory */
 		if (inven_carry_okay(Ind, o_ptr, 0x0)) {
 #ifdef ENABLE_SUBINVEN

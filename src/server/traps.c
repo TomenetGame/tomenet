@@ -2567,8 +2567,8 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 				q_ptr->owner = p_ptr->id;
 				o_ptr->ident |= ID_NO_HIDDEN;
 				q_ptr->mode = p_ptr->mode;
-				q_ptr->iron_trade = p_ptr->iron_trade;
-				q_ptr->iron_turn = turn;
+				imprint_object_fully(q_ptr, p_ptr); imprint_object_dun_mon(q_ptr, wpos);
+				q_ptr->find_special = 12003;
 				(void)inven_carry(Ind, q_ptr);
 
 				/* This trap is polite */

@@ -10860,6 +10860,8 @@ s16b mix_chemicals(int Ind, int item) {
 	q_ptr->note = 0;
 	q_ptr->iron_trade = o_ptr->iron_trade;
 	q_ptr->iron_turn = o_ptr->iron_turn;
+	imprint_object(q_ptr, p_ptr); imprint_object_dun_mon(q_ptr, &p_ptr->wpos);
+	q_ptr->find_special = 12004;
 	if (keep_tag) { /* only for mixture -> mixture reactions */
 		q_ptr->note = old_note;
 		q_ptr->note_utag = old_note_utag;
@@ -11073,6 +11075,8 @@ static void grind_chemicals_aux(int Ind, int amt, object_type *q_ptr, object_typ
 	q_ptr->note = 0;
 	q_ptr->iron_trade = o_ptr->iron_trade;
 	q_ptr->iron_turn = o_ptr->iron_turn;
+	imprint_object(q_ptr, p_ptr); imprint_object_dun_mon(q_ptr, &p_ptr->wpos);
+	q_ptr->find_special = 12004;
 
 	object_desc(Ind, o_name, q_ptr, TRUE, 3);
 	msg_format(Ind, "\377WThere is a yield of %s.", o_name);

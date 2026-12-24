@@ -8256,13 +8256,19 @@ void meta_diz(object_type *o_ptr, FILE *fff) {
 		//switch(-o_ptr->find_reward) {
 	}
 
-	else if (o_ptr->find_special == 12002) {
+	else if (o_ptr->find_special == 12004) { // results from 'crafting' (demolitionist)
+		sprintf(source_acttime, "created%s", hr_time);
+		*source_from = 0;
+	} else if (o_ptr->find_special == 12003) { // results directly from another item, without 'crafting' (emptying something to an empty bottle)
+		sprintf(source_acttime, "obtained%s", hr_time);
+		*source_from = 0;
+	} else if (o_ptr->find_special == 12002) { // eg received to participate into some activity (IDDC ID scrolls, Highlander Amulet, lost playtime compensation)
 		sprintf(source_acttime, "received%s", hr_time);
 		*source_from = 0;
-	} else if (o_ptr->find_special == 12001) {
+	} else if (o_ptr->find_special == 12001) { // ring of polymorphing
 		sprintf(source_acttime, "forged%s", hr_time);
 		sprintf(source_from, "by %s", o_ptr->find_name);
-	} else if (o_ptr->find_special == 12000) {
+	} else if (o_ptr->find_special == 12000) { // results from artifact creation
 		sprintf(source_acttime, "created%s", hr_time);
 		*source_from = 0;
 	} else if (o_ptr->find_special >= 11000) {

@@ -9718,6 +9718,8 @@ static void process_global_event(int ge_id) {
 						p_ptr->inventory[j].ident |= ID_MENTAL;
 						p_ptr->inventory[j].owner = p_ptr->id;
 						p_ptr->inventory[j].mode = p_ptr->mode;
+						imprint_object_fully(&p_ptr->inventory[j], p_ptr); imprint_object_dun_mon(&p_ptr->inventory[j], &p_ptr->wpos);
+						p_ptr->inventory[j].find_special = 12002;
 						object_aware(i, &p_ptr->inventory[j]);
 						object_known(&p_ptr->inventory[j]);
 					}
@@ -9728,7 +9730,7 @@ static void process_global_event(int ge_id) {
 				p_ptr->global_event_temp &= ~PEVF_SAFEDUN_00; /* no longer safe from death */
 				p_ptr->global_event_temp |= PEVF_AUTOPVP_00;
 
-				if (Players[i]->wpos.wz) {
+				if (p_ptr->wpos.wz) {
 					p_ptr->recall_pos.wx = WPOS_SECTOR000_X;
 					p_ptr->recall_pos.wy = WPOS_SECTOR000_Y;
 					p_ptr->recall_pos.wz = 0;
