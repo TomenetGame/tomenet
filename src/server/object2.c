@@ -8517,21 +8517,6 @@ void place_object(int Ind, struct worldpos *wpos, int y, int x, bool good, bool 
 			}
 		}
 	}
-	/* Object memory fluff */
-	if (opening_chest) imprint_chest_content(&forge);
-	/* If it's a new, unowned item, just imprint the dungeon already where it just dropped */
-	if (wpos->wz)
-		forge.find_dun =
-#ifdef IRONDEEPDIVE_MIXED_TYPES
-		    in_irondeepdive(wpos) ? -iddc[ABS(wpos->wz)].type :
-#endif
-		    (
-		    //d_ptr->theme ? d_ptr->theme :
-		    (d_ptr->type ? d_ptr->type : -128)); //-128 encodes 0 aka 'Wilderness' dungeon
-	if (monster_death_ridx) { /* Paranoia? */
-		forge.find_ridx = monster_death_ridx;
-		forge.find_reidx = monster_death_reidx;
-	}
 
 #ifdef IDDC_ID_BOOST /* experimental - replace insignificant loot with an ID scroll sometimes */
 	if ((resf & RESF_MASK_COND) == 0x0 && in_irondeepdive(wpos) && !forge.name1 && !forge.name2
@@ -8566,6 +8551,22 @@ void place_object(int Ind, struct worldpos *wpos, int y, int x, bool good, bool 
 		}
 	}
 #endif
+
+	/* Object memory fluff */
+	if (opening_chest) imprint_chest_content(&forge);
+	/* If it's a new, unowned item, just imprint the dungeon already where it just dropped */
+	if (wpos->wz)
+		forge.find_dun =
+#ifdef IRONDEEPDIVE_MIXED_TYPES
+		    in_irondeepdive(wpos) ? -iddc[ABS(wpos->wz)].type :
+#endif
+		    (
+		    //d_ptr->theme ? d_ptr->theme :
+		    (d_ptr->type ? d_ptr->type : -128)); //-128 encodes 0 aka 'Wilderness' dungeon
+	if (monster_death_ridx) { /* Paranoia? */
+		forge.find_ridx = monster_death_ridx;
+		forge.find_reidx = monster_death_reidx;
+	}
 
 #if 1 /* DEBUG */
 	if (k_info[forge.k_idx].flags4 & TR4_MUST2H) {
