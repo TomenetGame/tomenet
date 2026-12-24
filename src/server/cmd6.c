@@ -10414,8 +10414,8 @@ bool create_snowball(int Ind, cave_type *c_ptr) {
 		forge.discount = 0;
 		forge.level = 1; //not 0 :)
 		forge.ident |= ID_MENTAL;
-		forge.iron_trade = p_ptr->iron_trade;
-		forge.iron_turn = turn; //=_=
+		imprint_object_fully(&forge, p_ptr); imprint_object_dun_mon(&forge, wpos);
+		forge.find_special = 12004;
 
 		/* Can melt: We don't use o_ptr->timeout because
 		    a) it needs too many extra checks everywhere and
