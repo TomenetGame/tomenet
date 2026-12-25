@@ -1,7 +1,7 @@
 .==========================================================================+--.
 |                              TomeNET Guide                               |
 +==========================================================================+-
-| Latest update: 23. December 2026 - written by C. Blue (c_blue@gmx.net)   |
+| Latest update: 26. December 2026 - written by C. Blue (c_blue@gmx.net)   |
 | for TomeNET version v4.9.4 - official websites are:                      :
 | https://www.tomenet.eu/ (official main site, formerly www.tomenet.net)
 | https://muuttuja.org/tomenet/ (Mikael's TomeNET site)
@@ -1734,10 +1734,15 @@ They all start with a slash '/' hence they're called slash commands:
 
 /flip       Same as /coin.
 
-/forms [min level]
+/forms [min level|symbol]
             Mimicry-users only: Shows all monster forms you have learned.
-            A minimum monster level can be specified optionally.
-            (This is a convenient shortcut for pressing  ~ 2 @ ESC  .)
+            Either a minimum monster level or a monster symbol can be specified
+            optionally to restrict the listed monsters to that.
+            (This is a convenient shortcut to pressing  ~ 2 @ ESC  .)
+            Examples:   /forms 0   shows ALL learned forms including townies,
+                                   this is the same as just entering '/forms'.
+                        /forms 1   shows all learned forms excluding townies
+                        /forms S   shows all learned 'S' forms (mostly spiders)
 
 /ftk        Toggles, or...
 /ftkon      Enables, and respectively..

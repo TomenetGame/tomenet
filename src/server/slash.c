@@ -6521,11 +6521,19 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				msg_print(Ind, "\377yYou cannot use mimicry.");
 				return;
 			}
-			if (tk && (k < 0 || k > 100)) {
-				msg_print(Ind, "\377yUsage: /forms [min level]  -- where level must be 0..100 or omitted.");
-				return;
+			if (tk) {
+				if (k < 0 || k > 100) {
+					msg_print(Ind, "\377yUsage: /forms [min level]  -- where level must be 0..100 or omitted.");
+					return;
+				} else if (!k) {
+					char *c;
+
+					c = message3;
+					while (*c == ' ') c++;
+					if (*c != '0') learnt = *c;
+				}
 			}
-			do_cmd_show_monster_killed_letter(Ind, &learnt, tk ? k : 0, FALSE);
+			do_cmd_show_monster_killed_letter(Ind, &learnt, learnt == '@' ? (tk ? k : 0) : 0, FALSE);
 			return;
 		} else if (!strcmp(messagelc, "/ta")) { /* non-lua equivalent to ta() that toggles admin state irreversibly (as non-admins cannot invoke lua) */
 			if (p_ptr->admin_dm) {
