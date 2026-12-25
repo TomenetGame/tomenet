@@ -2471,11 +2471,12 @@ D:into wielding it unknowingly.
 
 # The template for artifacts corpses
 
-N:201: 
-I:9:1:0
-W:200:1:10:0
-P:0:1d1:0:0:0
-F:INSTA_ART
+# commented out as it'd only cause 'INSTA_ART_NONEXISTANT' and get ignored anyway
+#N:201: 
+#I:9:1:0
+#W:200:1:10:0
+#P:0:1d1:0:0:0
+#F:INSTA_ART
 
 
 # The Palantir of Orthanc
