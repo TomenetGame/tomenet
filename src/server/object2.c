@@ -6448,7 +6448,7 @@ void apply_magic(struct worldpos *wpos, object_type *o_ptr, int lev, bool okay, 
 		rolls = 0;
 
 		/* Don't spam this (especially on server startup) for store_create() */
-		if (!(resf & RESF_MASK_NOART)) s_printf("OBJ_NO_ART_ROLLS: %d,%d loses %d rolls (okay=%d,name1=%d).\n", o_ptr->tval, o_ptr->sval, rolls, okay, o_ptr->name1);
+		if (!(resf & RESF_MASK_NOART)) s_printf("OBJ_NO_ART_ROLLS: %d,%d loses %d rolls (okay=%d,NE=%c,name1=%d).\n", o_ptr->tval, o_ptr->sval, rolls, okay, (resf & RESF_NO_ENCHANT) ? 'y' : 'n', o_ptr->name1);
 	}
 
 
